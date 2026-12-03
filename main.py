@@ -4,6 +4,35 @@ import urllib.request
 import urllib.parse
 import json
 
+TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
+CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+
+def enviar_mensaje(mensaje):
+    url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
+
+    datos = urllib.parse.urlencode({
+        "chat_id": CHAT_ID,
+        "text": mensaje
+    }).encode()
+
+    req = urllib.request.Request(url, data=datos)
+
+    with urllib.request.urlopen(req, timeout=30) as respuesta:
+        resultado = json.loads(respuesta.read())
+
+    print("Respuesta Telegram:", resultado)
+
+if __name__ == "__main__":
+    enviar_mensaje(
+        "✅ ¡Bot de huellas conectado correctamente!\n"
+        "Barcelona - Prueba de conexión."
+    )
+
+import os
+import urllib.request
+import urllib.parse
+import json
+
 # Configuración
 TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
